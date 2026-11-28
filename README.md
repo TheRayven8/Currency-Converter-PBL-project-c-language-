@@ -1,22 +1,21 @@
-/*Currency Converter in C
- * Features: convert between currencies, view rates, update a rate, input validation.
- * All rates are stored as "units of currency per 1 USD" (sample values, editable).
- * Conversion: amount_in_USD = amount / rate_from;  result = amount_in_USD * rate_to
- */
+Currency Converter in C.
+Features: convert between currencies, view rates, update a rate, input validation.
+All rates are stored as "units of currency per 1 USD" (sample values, editable).
+Conversion: amount_in_USD = amount / rate_from;  result = amount_in_USD * rate_to
  
-#include <stdio.h>
-#include <string.h>
-#include <ctype.h>
+    #include <stdio.h>
+    #include <string.h>
+    #include <ctype.h>
  
-#define MAX_CURRENCIES 8
+    #define MAX_CURRENCIES 8
  
-typedef struct {
+    typedef struct {
     char   code[4];     /* e.g. "INR" */
     char   name[24];    /* e.g. "Indian Rupee" */
     double rate;        /* units per 1 USD */
-} Currency;
+    } Currency;
  
-Currency currencies[MAX_CURRENCIES] = {
+    Currency currencies[MAX_CURRENCIES] = {
     {"USD", "US Dollar",         1.00},
     {"INR", "Indian Rupee",      88.00},
     {"EUR", "Euro",              0.86},
@@ -25,10 +24,10 @@ Currency currencies[MAX_CURRENCIES] = {
     {"AUD", "Australian Dollar", 1.52},
     {"CAD", "Canadian Dollar",   1.38},
     {"AED", "UAE Dirham",        3.67}
-};
+    };
  
-/* Read a line and parse a positive number. Returns 1 on success, 0 on failure. */
-int readPositiveDouble(const char *prompt, double *out) {
+    /* Read a line and parse a positive number. Returns 1 on success, 0 on failure. */
+    int readPositiveDouble(const char *prompt, double *out) {
     char line[64];
     double value;
     printf("%s", prompt);
@@ -36,19 +35,19 @@ int readPositiveDouble(const char *prompt, double *out) {
     if (sscanf(line, "%lf", &value) != 1 || value <= 0) return 0;
     *out = value;
     return 1;
-}
+    }
  
-/* Read an integer menu/choice. Returns -1 if invalid. */
-int readInt(const char *prompt) {
+    /* Read an integer menu/choice. Returns -1 if invalid. */
+    int readInt(const char *prompt) {
     char line[32];
     int value;
     printf("%s", prompt);
     if (fgets(line, sizeof(line), stdin) == NULL) return -1;
     if (sscanf(line, "%d", &value) != 1) return -1;
     return value;
-}
+    }
  
-void showCurrencies(void) {
+    void showCurrencies(void) {
     int i;
     printf("\n  #  Code  Name                 Rate (per 1 USD)\n");
     printf("  -------------------------------------------------\n");
@@ -57,7 +56,7 @@ void showCurrencies(void) {
                currencies[i].name, currencies[i].rate);
     }
  
-  /* Ask the user to pick a currency; returns index 0..MAX-1 or -1 if invalid. */
+    /* Ask the user to pick a currency; returns index 0..MAX-1 or -1 if invalid. */
     int pickCurrency(const char *label) {
     char prompt[64];
     int choice;
